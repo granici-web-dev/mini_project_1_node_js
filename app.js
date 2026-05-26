@@ -10,6 +10,8 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.json());
+
 app.use("/auth", authRouter);
 app.use("/posts", postsRouter);
 
@@ -22,8 +24,6 @@ connectDB()
   .catch((err) => {
     console.error("Failed to connect db and start server!", err);
   });
-
-app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
